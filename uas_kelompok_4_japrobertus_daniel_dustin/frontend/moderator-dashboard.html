@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moderator Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: linear-gradient(-45deg, #1620b1, #e100ff, #538ee7, #22da0a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-radius: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .nav {
+            background: linear-gradient(135deg, #690661 0%, #8b1283 100%);
+            backdrop-filter: blur(15px);
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(105, 6, 97, 0.4);
+        }
+
+        .nav span {
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav button {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.5);
+        }
+
+        /* Section Navigation */
+        .container>div[style*="margin: 20px 0"] {
+            display: flex;
+            gap: 12px;
+            margin: 30px 0 !important;
+            flex-wrap: wrap;
+        }
+
+        .container>div[style*="margin: 20px 0"] button {
+            padding: 14px 28px;
+            background: white;
+            color: #667eea;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container>div[style*="margin: 20px 0"] button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .container>div[style*="margin: 20px 0"] button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .container>div[style*="margin: 20px 0"] button:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Page Title */
+        .container>h1 {
+            text-align: center;
+            font-size: 42px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Section Titles */
+        .container h2 {
+            font-size: 32px;
+            color: #333;
+            margin: 30px 0 20px 0;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #e0e0e0;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .container h2::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        /* Enhanced Tables */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 25px 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            transform: scale(1.01);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Enhanced Buttons in Tables */
+        td button {
+            padding: 10px 20px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        td button:not(.danger) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        td button.danger {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+        }
+
+        td button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Forms Enhancement */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        #editUserForm {
+            background: white;
+            padding: 30px;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        #editUserForm h3 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        #editUserForm button[type="submit"] {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        #editUserForm button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        #editUserForm button[type="button"] {
+            background: linear-gradient(135deg, #9e9e9e 0%, #757575 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(158, 158, 158, 0.3);
+        }
+
+        /* Level Preview Grid */
+        #previewLevelSelector {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        #previewLevelSelector>div {
+            background: white;
+            border: 3px solid #e0e0e0;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        #previewLevelSelector>div:hover {
+            transform: translateY(-8px) scale(1.05);
+            border-color: #667eea;
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        #previewLevelSelector>div>div:first-child {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f44336 0%, #e91e63 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        /* Quiz Preview Enhancement */
+        #previewContent .quiz-option {
+            padding: 16px 20px;
+            border: 3px solid #e0e0e0;
+            border-radius: 10px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #previewContent .quiz-option:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            transform: translateX(5px);
+        }
+
+        /* Timer Widget Enhancement */
+        .timer-widget {
+            position: fixed;
+            top: 120px;
+            right: 30px;
+            background: linear-gradient(135deg, #f44336 0%, #e91e63 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(244, 67, 54, 0.5);
+            z-index: 1000;
+            animation: slideInRight 0.5s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timer-widget>div:first-child {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.95;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        #timerDisplay {
+            font-size: 48px;
+            font-weight: 800;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Leaderboard Tabs */
+        .leaderboard-tabs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            border-bottom: 4px solid #e0e0e0;
+            padding-bottom: 15px;
+        }
+
+        .leaderboard-tab {
+            padding: 14px 28px;
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-bottom: none;
+            border-radius: 12px 12px 0 0;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .leaderboard-tab:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            transform: translateY(-5px);
+        }
+
+        .leaderboard-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Warning/Info Boxes */
+        p[style*="color: #f44336"] {
+            background: linear-gradient(135deg, rgba(244, 67, 54, 0.1) 0%, rgba(233, 30, 99, 0.1) 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #f44336;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.1);
+        }
+
+        /* Reset Leaderboard Box */
+        div[style*="background: #fff3cd"] {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.15) 0%, rgba(255, 152, 0, 0.15) 100%) !important;
+            padding: 25px !important;
+            border: 3px solid #ffc107 !important;
+            border-radius: 15px !important;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2) !important;
+        }
+
+        /* Snowfall Animation */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1em;
+            font-family: Arial, sans-serif;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        .snowflake:nth-child(2n) {
+            font-size: 0.8em;
+            animation-duration: 15s;
+        }
+
+        .snowflake:nth-child(3n) {
+            font-size: 1.2em;
+            animation-duration: 12s;
+        }
+
+        .snowflake:nth-child(4n) {
+            font-size: 0.6em;
+            animation-duration: 18s;
+        }
+
+        .snowflake:nth-child(5n) {
+            font-size: 1.5em;
+            animation-duration: 10s;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                transform: translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            25% {
+                transform: translateX(10px) rotate(90deg);
+            }
+
+            50% {
+                transform: translateX(-10px) rotate(180deg);
+            }
+
+            75% {
+                transform: translateX(5px) rotate(270deg);
+            }
+
+            100% {
+                top: 110%;
+                transform: translateX(0) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        .snowflake:nth-child(1) {
+            left: 2%;
+            animation-delay: 0s;
+        }
+
+        .snowflake:nth-child(2) {
+            left: 10%;
+            animation-delay: 1s;
+        }
+
+        .snowflake:nth-child(3) {
+            left: 18%;
+            animation-delay: 2s;
+        }
+
+        .snowflake:nth-child(4) {
+            left: 26%;
+            animation-delay: 0.5s;
+        }
+
+        .snowflake:nth-child(5) {
+            left: 34%;
+            animation-delay: 1.5s;
+        }
+
+        .snowflake:nth-child(6) {
+            left: 42%;
+            animation-delay: 2.5s;
+        }
+
+        .snowflake:nth-child(7) {
+            left: 50%;
+            animation-delay: 0.8s;
+        }
+
+        .snowflake:nth-child(8) {
+            left: 58%;
+            animation-delay: 1.8s;
+        }
+
+        .snowflake:nth-child(9) {
+            left: 66%;
+            animation-delay: 2.8s;
+        }
+
+        .snowflake:nth-child(10) {
+            left: 74%;
+            animation-delay: 0.3s;
+        }
+
+        .snowflake:nth-child(11) {
+            left: 82%;
+            animation-delay: 1.3s;
+        }
+
+        .snowflake:nth-child(12) {
+            left: 90%;
+            animation-delay: 2.3s;
+        }
+
+        .snowflake:nth-child(13) {
+            left: 5%;
+            animation-delay: 3s;
+        }
+
+        .snowflake:nth-child(14) {
+            left: 15%;
+            animation-delay: 3.5s;
+        }
+
+        .snowflake:nth-child(15) {
+            left: 25%;
+            animation-delay: 4s;
+        }
+
+        .snowflake:nth-child(16) {
+            left: 35%;
+            animation-delay: 4.5s;
+        }
+
+        .snowflake:nth-child(17) {
+            left: 45%;
+            animation-delay: 5s;
+        }
+
+        .snowflake:nth-child(18) {
+            left: 55%;
+            animation-delay: 0.2s;
+        }
+
+        .snowflake:nth-child(19) {
+            left: 65%;
+            animation-delay: 1.2s;
+        }
+
+        .snowflake:nth-child(20) {
+            left: 75%;
+            animation-delay: 2.2s;
+        }
+
+        .snowflake:nth-child(21) {
+            left: 85%;
+            animation-delay: 3.2s;
+        }
+
+        .snowflake:nth-child(22) {
+            left: 95%;
+            animation-delay: 4.2s;
+        }
+
+        .snowflake:nth-child(23) {
+            left: 8%;
+            animation-delay: 0.7s;
+        }
+
+        .snowflake:nth-child(24) {
+            left: 22%;
+            animation-delay: 1.7s;
+        }
+
+        .snowflake:nth-child(25) {
+            left: 38%;
+            animation-delay: 2.7s;
+        }
+
+        .snowflake:nth-child(26) {
+            left: 52%;
+            animation-delay: 3.7s;
+        }
+
+        .snowflake:nth-child(27) {
+            left: 68%;
+            animation-delay: 4.7s;
+        }
+
+        .snowflake:nth-child(28) {
+            left: 78%;
+            animation-delay: 0.4s;
+        }
+
+        .snowflake:nth-child(29) {
+            left: 88%;
+            animation-delay: 1.4s;
+        }
+
+        .snowflake:nth-child(30) {
+            left: 98%;
+            animation-delay: 2.4s;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                border-radius: 15px;
+            }
+
+            #previewLevelSelector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timer-widget {
+                top: 80px;
+                right: 15px;
+                padding: 15px 20px;
+            }
+
+            #timerDisplay {
+                font-size: 32px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th,
+            td {
+                padding: 10px 8px;
+            }
+        }
+
+        /* Time Up Modal */
+        #timeUpModal>div {
+            background: white;
+            margin: 15% auto;
+            padding: 50px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: scaleIn 0.3s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        #timeUpModal button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        #timeUpModal button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Custom Modal Overlay */
+        .custom-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Delete User Modal */
+        .delete-modal {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            animation: bounceIn 0.5s ease;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            70% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .delete-modal h2 {
+            font-size: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            font-weight: 800;
+            border: none;
+        }
+
+        .delete-modal h2::after {
+            display: none;
+        }
+
+        .delete-modal .warning-icon {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        .delete-modal .warning-text {
+            font-size: 20px;
+            color: #333;
+            margin: 20px 0;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .delete-modal .warning-subtext {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 35px;
+        }
+
+        .delete-modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .delete-modal-buttons button {
+            padding: 16px 45px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-delete-confirm {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+        }
+
+        .btn-delete-confirm:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.5);
+        }
+
+        .btn-delete-cancel {
+            background: linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%);
+            color: #333;
+        }
+
+        .btn-delete-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Edit User Modal */
+        .edit-modal {
+            background: white;
+            border-radius: 25px;
+            padding: 45px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            animation: slideDown 0.4s ease;
+            position: relative;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .edit-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 32px;
+            color: #999;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: none;
+            border: none;
+            padding: 5px;
+            line-height: 1;
+        }
+
+        .edit-modal-close:hover {
+            color: #f44336;
+            transform: rotate(90deg);
+        }
+
+        .edit-modal h2 {
+            font-size: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            font-weight: 800;
+            border: none;
+        }
+
+        .edit-modal h2::after {
+            display: none;
+        }
+
+        .edit-modal h3 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .edit-modal .current-role {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .edit-modal .current-role strong {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .edit-modal .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .edit-modal .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .edit-modal .form-group input,
+        .edit-modal .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: white;
+            box-sizing: border-box;
+        }
+
+        .edit-modal .form-group input:focus,
+        .edit-modal .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .edit-modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 35px;
+        }
+
+        .edit-modal-buttons button {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-edit-save {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+
+        .btn-edit-save:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+        }
+
+        .btn-edit-cancel {
+            background: linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%);
+            color: #333;
+        }
+
+        .btn-edit-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Role Change Modal */
+        .role-modal {
+            background: white;
+            border-radius: 25px;
+            padding: 45px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            animation: slideDown 0.4s ease;
+            position: relative;
+            text-align: center;
+        }
+
+        .role-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 32px;
+            color: #999;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: none;
+            border: none;
+            padding: 5px;
+            line-height: 1;
+        }
+
+        .role-modal-close:hover {
+            color: #f44336;
+            transform: rotate(90deg);
+        }
+
+        .role-modal h2 {
+            font-size: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            font-weight: 800;
+            border: none;
+        }
+
+        .role-modal h2::after {
+            display: none;
+        }
+
+        .role-modal h3 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .role-modal .current-role {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .role-modal .current-role strong {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .role-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .role-option {
+            padding: 18px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .role-option:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .role-option.active {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .role-option.active::before {
+            content: '✓ ';
+            margin-right: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+    </div>
+
+    <div class="nav">
+        <span id="userInfo">Loading...</span>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Timer for Preview -->
+    <div id="quizTimer" class="timer-widget" style="display: none;">
+        <div>⏱ Waktu Tersisa (Preview)</div>
+        <div id="timerDisplay">10:00</div>
+    </div>
+
+    <div id="timeUpModal"
+        style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6);">
+        <div>
+            <div style="font-size: 64px; margin-bottom: 20px;">⏰</div>
+            <div style="font-size: 24px; font-weight: bold; margin-bottom: 15px;">Waktu Habis!</div>
+            <div style="font-size: 16px; color: #666; margin-bottom: 30px;">Maaf, waktu pengerjaan quiz telah habis.
+            </div>
+            <button onclick="closeTimeUpModal()">OK</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>🛡️ Moderator Dashboard</h1>
+        <p style="text-align: center; color: #666; font-size: 16px; margin-bottom: 30px;">Manage Users, Approve Content
+            & Monitor System</p>
+
+        <div style="margin: 20px 0;">
+            <button onclick="showSection('users')">👥 Kelola User</button>
+            <button onclick="showSection('pendingQuestions')">✅ Approve Soal</button>
+            <button onclick="showSection('preview')">🔍 Preview Testing</button>
+            <button onclick="showSection('leaderboard')">🏆 Leaderboard</button>
+        </div>
+
+        <!-- Users Management Section -->
+        <div id="users" style="display: none;">
+            <h2>👥 Kelola User</h2>
+            <div id="usersList"></div>
+        </div>
+
+        <!-- Pending Questions Section -->
+        <div id="pendingQuestions" style="display: none;">
+            <h2>✅ Soal Pending Approval</h2>
+            <div id="pendingQuestionsList"></div>
+        </div>
+
+        <!-- Preview Testing Section -->
+        <div id="preview" style="display: none;">
+            <h2>🔍 Preview Testing Quiz</h2>
+            <p style="color: #f44336; font-weight: bold;">⚠ Mode Testing: Hasil TIDAK akan masuk ke leaderboard</p>
+            <div id="previewLevelSelect">
+                <p style="font-size: 18px; font-weight: 600; color: #333; margin: 20px 0;">Pilih Level untuk Preview:
+                </p>
+                <div id="previewLevelSelector"></div>
+            </div>
+            <div id="previewContent"></div>
+            <div id="previewResult"></div>
+        </div>
+
+        <!-- Leaderboard Section -->
+        <div id="leaderboard" style="display: none;">
+            <h2>🏆 Leaderboard Per Level</h2>
+            <p style="color: #f44336; font-weight: bold;">⚠ Reset leaderboard akan menghapus SEMUA data attempt untuk
+                level tersebut!</p>
+            <div class="leaderboard-tabs" id="leaderboardTabs"></div>
+            <div id="leaderboardContent" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        let currentPreviewQuiz = [];
+        let currentPreviewLevel = '';
+        let previewTimerInterval = null;
+        let previewTimeRemaining = 0;
+        let charactersMap = {};
+        let currentLeaderboardLevel = '1';
+
+        window.onload = () => {
+            const user = getUserData();
+            if (user) {
+                document.getElementById('userInfo').textContent = `Welcome, ${user.username} (${user.role})`;
+            }
+            loadAllCharacters();
+        };
+
+        async function loadAllCharacters() {
+            try {
+                const response = await getCharacters('');
+                if (response.data && Array.isArray(response.data)) {
+                    response.data.forEach(char => {
+                        charactersMap[char.id] = char;
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading characters:', error);
+            }
+        }
+
+        function showSection(section) {
+            stopPreviewTimer();
+            document.getElementById('users').style.display = 'none';
+            document.getElementById('pendingQuestions').style.display = 'none';
+            document.getElementById('preview').style.display = 'none';
+            document.getElementById('leaderboard').style.display = 'none';
+            document.getElementById(section).style.display = 'block';
+
+            if (section === 'users') loadUsers();
+            if (section === 'pendingQuestions') loadPendingQuestions();
+            if (section === 'preview') loadPreviewLevels();
+            if (section === 'leaderboard') loadLeaderboard();
+        }
+
+        async function loadUsers() {
+            try {
+                const response = await getAllUsers();
+                const list = document.getElementById('usersList');
+                console.log('Users Response:', response);
+
+                let users = [];
+                if (response.data && response.data.users && Array.isArray(response.data.users)) {
+                    users = response.data.users;
+                } else if (response.data && Array.isArray(response.data)) {
+                    users = response.data;
+                }
+
+                console.log('Parsed users:', users);
+
+                if (users.length === 0) {
+                    list.innerHTML = '<p>Tidak ada user ditemukan.</p>';
+                    return;
+                }
+
+                list.innerHTML = `
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Username</th>
+<th>Email</th>
+<th>Role</th>
+<th>Created At</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+${users.map(user => `
+<tr>
+<td>${user.id}</td>
+<td>${user.username}</td>
+<td>${user.email}</td>
+<td>${user.role}</td>
+<td>${formatDate(user.created_at)}</td>
+<td>
+<button onclick="editUser(${user.id}, '${user.username}', '${user.email}', '${user.role}')">✏️ Edit</button>
+<button onclick="deleteU(${user.id})" class="danger">🗑️ Delete</button>
+</td>
+</tr>
+`).join('')}
+</tbody>
+</table>
+`;
+            } catch (error) {
+                console.error('Error loading users:', error);
+                document.getElementById('usersList').innerHTML = '<p style="color: red;">Error loading users: ' + error.message + '</p>';
+            }
+        }
+
+        function editUser(id, username, email, role) {
+            const modalHTML = `
+<div class="custom-modal-overlay" id="editUserModal" onclick="if(event.target === this) closeEditModal()">
+<div class="edit-modal">
+<button class="edit-modal-close" onclick="closeEditModal()">×</button>
+<h2>Change User Role</h2>
+<h3>Edit Role for ${username}</h3>
+<p class="current-role">Current role: <strong>${role}</strong></p>
+<form onsubmit="handleUpdateUser(event, ${id})">
+<div class="form-group">
+<label>👤 Username:</label>
+<input type="text" id="edit_username" value="${username}" required>
+</div>
+<div class="form-group">
+<label>📧 Email:</label>
+<input type="email" id="edit_email" value="${email}" required>
+</div>
+<div class="form-group">
+<label>🎭 Role:</label>
+<select id="edit_role" required>
+<option value="student" ${role === 'student' ? 'selected' : ''}>Student</option>
+<option value="contributor" ${role === 'contributor' ? 'selected' : ''}>Contributor</option>
+<option value="moderator" ${role === 'moderator' ? 'selected' : ''}>Moderator</option>
+</select>
+</div>
+<div class="edit-modal-buttons">
+<button type="submit" class="btn-edit-save">Save Changes</button>
+<button type="button" class="btn-edit-cancel" onclick="closeEditModal()">Cancel</button>
+</div>
+</form>
+</div>
+</div>
+`;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('editUserModal');
+            if (modal) {
+                modal.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => modal.remove(), 300);
+            }
+        }
+
+        function hideEditForm() {
+            closeEditModal();
+        }
+
+        async function handleUpdateUser(event, id) {
+            event.preventDefault();
+            const data = {
+                username: document.getElementById('edit_username').value,
+                email: document.getElementById('edit_email').value,
+                role: document.getElementById('edit_role').value
+            };
+
+            try {
+                await updateUser(id, data);
+                alert('User berhasil diupdate!');
+                closeEditModal();
+                loadUsers();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function deleteU(id) {
+            // Get user data for display
+            const userRow = event.target.closest('tr');
+            const username = userRow.cells[1].textContent;
+
+            const modalHTML = `
+<div class="custom-modal-overlay" id="deleteUserModal" onclick="if(event.target === this) closeDeleteModal()">
+<div class="delete-modal">
+<h2>Delete User</h2>
+<div class="warning-icon">⚠️</div>
+<p class="warning-text">Are you sure you want to delete user "${username}"?</p>
+<p class="warning-subtext">This action cannot be undone!</p>
+<div class="delete-modal-buttons">
+<button class="btn-delete-confirm" onclick="confirmDeleteUser(${id})">Yes, Delete</button>
+<button class="btn-delete-cancel" onclick="closeDeleteModal()">Cancel</button>
+</div>
+</div>
+</div>
+`;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function closeDeleteModal() {
+            const modal = document.getElementById('deleteUserModal');
+            if (modal) {
+                modal.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => modal.remove(), 300);
+            }
+        }
+
+        async function confirmDeleteUser(id) {
+            try {
+                await deleteUser(id);
+                alert('User berhasil dihapus!');
+                closeDeleteModal();
+                loadUsers();
+            } catch (error) {
+                alert('Error: ' + error.message);
+                closeDeleteModal();
+            }
+        }
+
+        async function loadPendingQuestions() {
+            try {
+                const response = await getPendingQuestions();
+                const list = document.getElementById('pendingQuestionsList');
+                console.log('Pending Questions Response:', response);
+
+                let quizSets = [];
+                if (response.data && response.data.quiz_sets && Array.isArray(response.data.quiz_sets)) {
+                    quizSets = response.data.quiz_sets;
+                } else if (response.data && Array.isArray(response.data)) {
+                    quizSets = response.data;
+                }
+
+                console.log('Parsed quiz sets:', quizSets);
+
+                if (quizSets.length === 0) {
+                    list.innerHTML = '<p>Tidak ada soal pending.</p>';
+                    return;
+                }
+
+                list.innerHTML = `
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Level</th>
+<th>Jumlah Soal</th>
+<th>Contributor</th>
+<th>Created At</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+${quizSets.map(q => `
+<tr>
+<td>${q.id}</td>
+<td>${q.title}</td>
+<td>${q.level}</td>
+<td>${q.question_count || 0}</td>
+<td>${q.contributor_name}</td>
+<td>${formatDate(q.created_at)}</td>
+<td>
+<button onclick="viewPendingQuizSet(${q.id})">Detail</button>
+<button onclick="approveQ(${q.id})">Approve</button>
+<button onclick="rejectQ(${q.id})" class="danger">Reject</button>
+<button onclick="deleteQuizSet(${q.id})" class="danger" style="background: #d32f2f;">🗑 Delete</button>
+</td>
+</tr>
+`).join('')}
+</tbody>
+</table>
+`;
+            } catch (error) {
+                console.error('Error loading pending questions:', error);
+                document.getElementById('pendingQuestionsList').innerHTML = '<p style="color: red;">Error loading pending questions: ' + error.message + '</p>';
+            }
+        }
+
+        async function viewPendingQuizSet(id) {
+            try {
+                const response = await apiCall(API_ENDPOINTS.QUIZ_SET_DETAILS_MOD(id));
+                const data = response.data;
+                const qs = data.quiz_set;
+
+                let html = `
+<h3>${qs.title} (${qs.level})</h3>
+<p>${qs.description || 'Tidak ada deskripsi'}</p>
+<p><strong>Contributor:</strong> ${data.contributor_name}</p>
+<p><strong>Status:</strong> ${qs.status}</p>
+<h4>Soal-soal (${qs.questions ? qs.questions.length : 0}):</h4>
+`;
+
+                if (qs.questions && qs.questions.length > 0) {
+                    qs.questions.forEach((q, idx) => {
+                        html += `
+<div style="border: 1px solid #ddd; padding: 10px; margin: 10px 0; border-radius: 5px;">
+<h5>Soal #${idx + 1}</h5>
+<p><strong>Q:</strong> ${q.question_text}</p>
+<p><strong>Correct:</strong> ${q.correct_answer}</p>
+<p>A: ${q.option_a} | B: ${q.option_b} | C: ${q.option_c} | D: ${q.option_d}</p>
+</div>
+`;
+                    });
+                }
+
+                html += `
+<div style="margin-top: 20px;">
+<button onclick="approveQ(${qs.id})">Approve Quiz Set</button>
+<button onclick="rejectQ(${qs.id})" class="danger">Reject Quiz Set</button>
+<button onclick="loadPendingQuestions()">Kembali</button>
+</div>
+`;
+
+                document.getElementById('pendingQuestionsList').innerHTML = html;
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function approveQ(id) {
+            if (!confirm('Approve quiz set ini?')) return;
+            try {
+                await apiCall(API_ENDPOINTS.APPROVE_QUIZ_SET(id), { method: 'POST' });
+                alert('Quiz set berhasil diapprove!');
+                loadPendingQuestions();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function rejectQ(id) {
+            if (!confirm('Reject quiz set ini?')) return;
+            try {
+                await apiCall(API_ENDPOINTS.REJECT_QUIZ_SET(id), { method: 'POST' });
+                alert('Quiz set berhasil direject!');
+                loadPendingQuestions();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function deleteQuizSet(id) {
+            if (!confirm('⚠ PERINGATAN!\n\nApakah Anda yakin ingin MENGHAPUS quiz set ini?\n\nSemua soal dalam quiz set ini akan DIHAPUS PERMANEN!\n\nTindakan ini TIDAK BISA dibatalkan!')) {
+                return;
+            }
+            if (!confirm('Konfirmasi sekali lagi:\n\nHapus quiz set ini secara permanen?')) {
+                return;
+            }
+
+            try {
+                await apiCall(API_ENDPOINTS.DELETE_QUIZ_SET(id), { method: 'DELETE' });
+                alert('✅ Quiz set berhasil dihapus!');
+                loadPendingQuestions();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function resetLeaderboard(level) {
+            if (!confirm(`⚠ PERINGATAN!\n\nApakah Anda yakin ingin RESET leaderboard untuk Level ${level}?\n\nSemua data quiz attempt untuk level ini akan DIHAPUS PERMANEN!\n\nTindakan ini TIDAK BISA dibatalkan!`)) {
+                return;
+            }
+            if (!confirm(`Konfirmasi sekali lagi:\n\nHapus SEMUA data leaderboard Level ${level}?`)) {
+                return;
+            }
+
+            try {
+                const response = await apiCall(`${API_BASE_URL}/moderator/leaderboard/reset/${level}`, {
+                    method: 'POST'
+                });
+                alert(`✅ Berhasil!\n\nLeaderboard Level ${level} telah direset.\n\nEntries dihapus: ${response.data.entries_deleted}`);
+                loadLeaderboard();
+            } catch (error) {
+                alert('Error reset leaderboard: ' + error.message);
+            }
+        }
+
+        async function loadPreviewLevels() {
+            const container = document.getElementById('previewLevelSelector');
+            container.innerHTML = '';
+
+            for (let i = 1; i <= 10; i++) {
+                const card = document.createElement('div');
+                card.onclick = () => startPreviewQuiz(String(i));
+                card.innerHTML = `
+<div>${i}</div>
+<div style="font-weight: bold; margin: 10px 0;">Preview Level ${i}</div>
+<div style="font-size: 12px; color: #666;">Testing Mode</div>
+`;
+                container.appendChild(card);
+            }
+        }
+
+        async function startPreviewQuiz(level) {
+            currentPreviewLevel = level;
+            try {
+                const response = await apiCall(`${API_BASE_URL}/student/quiz/${level}`);
+                if (!response.data) {
+                    alert('Tidak ada soal untuk level ini.');
+                    return;
+                }
+
+                const questions = response.data.questions || response.data;
+                const timeLimit = response.data.time_limit_minutes || 10;
+
+                if (!Array.isArray(questions) || questions.length === 0) {
+                    alert('Tidak ada soal untuk level ini.');
+                    return;
+                }
+
+                currentPreviewQuiz = questions;
+                startPreviewTimer(timeLimit);
+                displayPreviewQuiz();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        function startPreviewTimer(minutes) {
+            previewTimeRemaining = minutes * 60;
+            document.getElementById('quizTimer').style.display = 'block';
+            updatePreviewTimerDisplay();
+
+            previewTimerInterval = setInterval(() => {
+                previewTimeRemaining--;
+                updatePreviewTimerDisplay();
+
+                if (previewTimeRemaining <= 0) {
+                    stopPreviewTimer();
+                    alert('Waktu habis!');
+                    cancelPreview();
+                }
+            }, 1000);
+        }
+
+        function stopPreviewTimer() {
+            if (previewTimerInterval) {
+                clearInterval(previewTimerInterval);
+                previewTimerInterval = null;
+            }
+            document.getElementById('quizTimer').style.display = 'none';
+        }
+
+        function updatePreviewTimerDisplay() {
+            const minutes = Math.floor(previewTimeRemaining / 60);
+            const seconds = previewTimeRemaining % 60;
+            document.getElementById('timerDisplay').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function displayPreviewQuiz() {
+            const content = document.getElementById('previewContent');
+            document.getElementById('previewLevelSelect').style.display = 'none';
+            document.getElementById('previewResult').innerHTML = '';
+
+            content.innerHTML = `
+<h3 style="text-align: center; color: #f44336;">🔍 Preview Mode - Level ${currentPreviewLevel}</h3>
+<p style="text-align: center; margin-bottom: 30px;">Hasil tidak akan masuk leaderboard</p>
+<form onsubmit="submitPreviewQuiz(event)">
+${currentPreviewQuiz.map((q, idx) => {
+                const charIds = q.character_ids ? q.character_ids.split(',').map(id => parseInt(id.trim())) : [q.character_id];
+                const characters = charIds.map(id => charactersMap[id]).filter(c => c);
+
+                return `
+<div style="margin: 20px 0; padding: 25px; border: 2px solid #ddd; border-radius: 10px;">
+<div style="font-weight: bold; margin-bottom: 15px;">Soal ${idx + 1} dari ${currentPreviewQuiz.length}</div>
+<div style="text-align: center; margin: 20px 0; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px;">
+<div style="font-size: 80px; font-weight: bold; color: white; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+${characters.map(char => `<span>${char.character}</span>`).join('')}
+</div>
+</div>
+<div style="font-size: 18px; margin: 20px 0; text-align: center;">
+${q.question_text}
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+${['a', 'b', 'c', 'd'].map(opt => `
+<label class="quiz-option">
+<input type="radio" name="q${q.id}" value="${q['option_' + opt]}" ${opt === 'a' ? 'required' : ''}>
+<span>${q['option_' + opt]}</span>
+</label>
+`).join('')}
+</div>
+</div>
+`;
+            }).join('')}
+<div style="text-align: center; margin-top: 30px;">
+<button type="submit" style="padding: 12px 40px; margin: 0 10px;">Lihat Hasil</button>
+<button type="button" onclick="cancelPreview()" class="danger" style="padding: 12px 40px; margin: 0 10px;">Batal</button>
+</div>
+</form>
+`;
+        }
+
+        function submitPreviewQuiz(event) {
+            event.preventDefault();
+            stopPreviewTimer();
+
+            let score = 0;
+            currentPreviewQuiz.forEach(q => {
+                const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                if (selected && selected.value === q.correct_answer) {
+                    score++;
+                }
+            });
+
+            document.getElementById('previewContent').innerHTML = '';
+            document.getElementById('previewResult').innerHTML = `
+<div style="text-align: center; padding: 40px; background: #f44336; border-radius: 15px; color: white;">
+<h2>🔍 Preview Result (Not Saved)</h2>
+<h3>Level ${currentPreviewLevel}</h3>
+<div style="font-size: 48px; margin: 30px 0; font-weight: bold;">
+${score} / ${currentPreviewQuiz.length}
+</div>
+<p style="font-size: 24px;">
+Accuracy: ${((score / currentPreviewQuiz.length) * 100).toFixed(2)}%
+</p>
+<p style="margin-top: 20px;">⚠ Hasil ini TIDAK disimpan ke database</p>
+<button onclick="cancelPreview()" style="margin-top: 30px; padding: 15px 40px;">
+Kembali
+</button>
+</div>
+`;
+        }
+
+        function cancelPreview() {
+            stopPreviewTimer();
+            document.getElementById('previewContent').innerHTML = '';
+            document.getElementById('previewResult').innerHTML = '';
+            document.getElementById('previewLevelSelect').style.display = 'block';
+            currentPreviewQuiz = [];
+            loadPreviewLevels();
+        }
+
+        function closeTimeUpModal() {
+            document.getElementById('timeUpModal').style.display = 'none';
+            cancelPreview();
+        }
+
+        async function loadLeaderboard() {
+            try {
+                const response = await getLeaderboard();
+                const data = response.data;
+
+                if (!data || typeof data !== 'object') {
+                    document.getElementById('leaderboardContent').innerHTML = '<p>Belum ada data leaderboard.</p>';
+                    return;
+                }
+
+                const tabs = document.getElementById('leaderboardTabs');
+                tabs.innerHTML = '';
+
+                const levels = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+                levels.forEach((level) => {
+                    const tab = document.createElement('button');
+                    tab.className = 'leaderboard-tab' + (level === currentLeaderboardLevel ? ' active' : '');
+                    tab.textContent = `Level ${level}`;
+                    tab.onclick = () => showLeaderboardLevel(level, data);
+                    tabs.appendChild(tab);
+                });
+
+                showLeaderboardLevel(currentLeaderboardLevel, data);
+            } catch (error) {
+                console.error('Error loading leaderboard:', error);
+                document.getElementById('leaderboardContent').innerHTML = '<p>Error loading leaderboard: ' + error.message + '</p>';
+            }
+        }
+
+        function showLeaderboardLevel(level, data) {
+            currentLeaderboardLevel = level;
+            document.querySelectorAll('.leaderboard-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent === `Level ${level}`) {
+                    tab.classList.add('active');
+                }
+            });
+
+            const content = document.getElementById('leaderboardContent');
+            const levelData = data[level] || [];
+
+            let resetButton = `
+<div style="margin-bottom: 15px; padding: 15px; background: #fff3cd; border: 2px solid #ffc107; border-radius: 8px;">
+<p style="margin-bottom: 10px; font-weight: bold; color: #856404;">
+⚠ Reset Leaderboard Level ${level}
+</p>
+<button onclick="resetLeaderboard('${level}')" class="danger" style="padding: 10px 20px;">
+🗑 Reset Leaderboard Level ${level}
+</button>
+<p style="margin-top: 10px; font-size: 12px; color: #856404;">
+Menghapus semua quiz attempts untuk level ini. Tindakan tidak bisa dibatalkan!
+</p>
+</div>
+`;
+
+            if (levelData.length === 0) {
+                content.innerHTML = resetButton + '<p>Belum ada data untuk level ini.</p>';
+            } else {
+                content.innerHTML = resetButton + `
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Username</th>
+<th>Score</th>
+<th>Total Questions</th>
+<th>Accuracy</th>
+<th>Completed At</th>
+</tr>
+</thead>
+<tbody>
+${levelData.map((entry, idx) => `
+<tr>
+<td>${idx + 1}</td>
+<td>${entry.username}</td>
+<td>${entry.score}</td>
+<td>${entry.total_questions}</td>
+<td>${entry.accuracy}%</td>
+<td>${formatDate(entry.completed_at)}</td>
+</tr>
+`).join('')}
+</tbody>
+</table>
+`;
+            }
+        }
+    </script>
+</body>
+
+</html>
